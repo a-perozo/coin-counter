@@ -10,6 +10,6 @@ def format_subtitle(text):
 
 def format_list(list_):
     for item in list_:
-        print(f"\n- {item}")
+        print(f"\n- {item} ({list_.index(item) + 1})")
 
 

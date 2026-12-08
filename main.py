@@ -55,8 +55,6 @@ coin_lookup = {coin.coin_name: coin for coin in coins}
 
 coin_bag_lookup = {coin_bag.coin_name: coin_bag for coin_bag in coin_bags}
 
-options = ["Login","Signup"]
-
 users = []
 
 def pull_data():
@@ -70,9 +68,14 @@ def push_data():
 def new_user(username, users):
     if username not in users:
         return User(username, 0, 0, 0, 0)
+        print(f"New user '{username}' created")
     else:
         print(f"\nThe username '{username}' is already saved")
 
+def login(username, users):
+    for user in users:
+        if username == user:
+            return user
 
 def display_volunteer_stats(users):
     for user in users:
@@ -88,14 +91,20 @@ def display_total():
 
 
 def main():
+    options = ["Login", "Signup"]
+
     format_title("Coin Counter")
     format_subtitle("Options")
     format_list(options)
 
     option = validate_option_input(input("\nOption: "), options)
     
-    username = input("\nUsername: ")
-    users.append(new_user(username, users))
+    match option:
+        case '1':
+            login(input("\nUsername: "))
+        case '2':
+            username = input("\nUsername: ")
+            users.append(new_user(username, users))
         
     display_volunteer_stats(users)
 
